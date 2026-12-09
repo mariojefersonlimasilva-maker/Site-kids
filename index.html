@@ -239,7 +239,6 @@ body.ui-hidden .gui{opacity:0;visibility:hidden}
 .prof-actions{margin-top:calc(42 * var(--w));display:flex;gap:calc(16 * var(--w));flex-wrap:wrap;max-width:calc(580 * var(--w))}
 .back-btn{height:calc(50 * var(--w));padding:0 calc(20 * var(--w));border:1px solid var(--ink-35);color:var(--ink);font-family:var(--cond);font-weight:500;font-size:max(11px,calc(15 * var(--w)));letter-spacing:.1em;background:transparent;cursor:pointer}
 .back-btn:hover{border-color:var(--ink)}
-.prof-wa{flex:1;min-width:calc(220 * var(--w));height:calc(50 * var(--w));display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:0 calc(18 * var(--w))}
 
 /* ---------- DRAWER ---------- */
 .drawer{position:fixed;top:0;right:0;height:100%;width:calc(387 * var(--w));max-width:94vw;z-index:40;background:var(--drawer);padding:calc(28 * var(--w)) calc(28 * var(--w)) calc(28 * var(--w)) calc(32 * var(--w));display:flex;flex-direction:column;transform:translateX(101%);transition:transform .45s cubic-bezier(.1,.85,.2,1);padding-bottom:max(calc(28 * var(--w)),env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
@@ -381,7 +380,6 @@ body.ui-hidden .gui{opacity:0;visibility:hidden}
   .prof-img-wrap{width:100%;max-width:420px;margin:0 auto;box-shadow:0 0 0 8px var(--mat),0 2px 10px 10px rgba(58,53,80,.06)}
   .prof-actions{flex-direction:column;gap:12px;margin-top:34px;max-width:none}
   .back-btn{height:50px;width:100%;font-size:14px}
-  .prof-wa{height:50px;width:100%;flex:none;font-size:15px}
   .toggle{max-width:calc(100vw - 24px);flex-wrap:wrap;justify-content:flex-end}
   .toggle button{padding:0 13px;font-size:10px;letter-spacing:.08em}
   #page,#team{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
@@ -744,7 +742,6 @@ body.ui-hidden .gui{opacity:0;visibility:hidden}
         </div>
         <div class="prof-actions">
           <button class="back-btn" id="ppBack">← VOLTAR PARA PROFISSIONAIS</button>
-          <a class="add-btn prof-wa" id="ppWa" href="#" target="_blank" rel="noopener">CHAMAR NO WHATSAPP</a>
         </div>
       </div>
     </div>
@@ -1056,7 +1053,6 @@ function openProfDetail(idx,card){
   $('ppWho').textContent=prof.who;
   $('ppDo').textContent=prof.faz;
   $('ppWhy').textContent=prof.why;
-  $('ppWa').href='https://wa.me/5588993054862?text='+encodeURIComponent('Olá, Estação Kids! Quero informações sobre atendimento com '+name+' ('+role+').');
   pp.classList.add('open'); pp.setAttribute('aria-hidden','false');
   document.body.classList.add('solid-nav','ui-hidden');
   setToggle('team');
