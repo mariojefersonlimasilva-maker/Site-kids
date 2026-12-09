@@ -185,6 +185,46 @@ body.ui-hidden .gui{opacity:0;visibility:hidden}
 .tp-wa{display:inline-block;margin-top:calc(24 * var(--w));background:var(--accent);color:var(--accent-ink);font-family:var(--cond);font-weight:500;font-size:max(12px,calc(15 * var(--w)));letter-spacing:.1em;padding:calc(13 * var(--w)) calc(18 * var(--w))}
 .tp-wa:hover{background:var(--add-hover)}
 
+/* ---------- ABOUT / SOBRE ---------- */
+#about{position:fixed;inset:0;z-index:14;background:var(--page);overflow-y:auto;overflow-x:hidden;padding:calc(110 * var(--w)) calc(48 * var(--w)) calc(80 * var(--w));opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+#about.open{opacity:1;visibility:visible}
+#about h2{font-family:var(--cond);font-weight:600;font-size:calc(46 * var(--w));margin:0;line-height:1;text-transform:uppercase}
+.about-sub{font-family:var(--serif);font-style:italic;font-size:max(13px,calc(21 * var(--w)));line-height:1.4;color:var(--ink);margin:calc(10 * var(--w)) 0 0;max-width:calc(760 * var(--w))}
+.about-intro{font-size:max(11px,calc(16.5 * var(--w)));line-height:1.7;color:var(--ink-60);max-width:calc(860 * var(--w));margin:calc(22 * var(--w)) 0 0}
+.about-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(28 * var(--w));max-width:calc(980 * var(--w));margin-top:calc(40 * var(--w));padding:calc(26 * var(--w)) 0;border-top:1px solid var(--ink-15);border-bottom:1px solid var(--ink-15)}
+.about-stat-num{font-family:var(--cond);font-weight:600;font-size:calc(40 * var(--w));line-height:1;color:var(--accent)}
+.about-stat-num.pink{color:var(--mat)}
+.about-stat-label{font-family:var(--mono);font-size:max(11px,calc(11 * var(--w)));letter-spacing:.1em;text-transform:uppercase;margin-top:calc(9 * var(--w));line-height:1.5}
+.about-stat-note{font-size:max(11px,calc(13.5 * var(--w)));line-height:1.55;color:var(--ink-60);margin-top:calc(5 * var(--w))}
+.about-section{margin-top:calc(58 * var(--w));max-width:calc(980 * var(--w))}
+.about-section h3{font-family:var(--cond);font-weight:600;font-size:calc(30 * var(--w));margin:0 0 calc(14 * var(--w));line-height:1.1;text-transform:uppercase}
+.about-section>p{font-size:max(11px,calc(15.5 * var(--w)));line-height:1.7;color:var(--ink-60);margin:0 0 calc(12 * var(--w));max-width:calc(860 * var(--w))}
+.about-areas{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(16 * var(--w));margin-top:calc(22 * var(--w))}
+.about-area{background:var(--band);padding:calc(20 * var(--w)) calc(20 * var(--w)) calc(18 * var(--w))}
+.about-area h4{font-family:var(--serif);font-weight:600;font-size:max(12px,calc(17 * var(--w)));line-height:1.3;margin:0}
+.about-area p{font-size:max(11px,calc(14 * var(--w)));line-height:1.6;color:var(--ink-60);margin:calc(7 * var(--w)) 0 0}
+.about-steps{display:grid;grid-template-columns:repeat(2,1fr);gap:calc(16 * var(--w));margin-top:calc(22 * var(--w))}
+.about-step{background:var(--band);padding:calc(22 * var(--w))}
+.about-step-num{font-family:var(--cond);font-weight:600;font-size:calc(34 * var(--w));line-height:1;color:var(--mat)}
+.about-step h4{font-family:var(--serif);font-weight:600;font-size:max(12px,calc(17.5 * var(--w)));line-height:1.3;margin:calc(10 * var(--w)) 0 0}
+.about-step p{font-size:max(11px,calc(14.5 * var(--w)));line-height:1.65;color:var(--ink-60);margin:calc(7 * var(--w)) 0 0}
+.about-why{list-style:none;margin:calc(20 * var(--w)) 0 0;padding:0;max-width:calc(860 * var(--w))}
+.about-why li{padding:calc(16 * var(--w)) 0;border-bottom:1px solid var(--ink-15);font-size:max(11px,calc(15.5 * var(--w)));line-height:1.65;color:var(--ink-60)}
+.about-why li:first-child{padding-top:calc(4 * var(--w))}
+.about-why strong{color:var(--ink);font-weight:600}
+.about-colonia{margin-top:calc(58 * var(--w));max-width:calc(980 * var(--w));background:var(--band);box-shadow:inset 0 0 0 1px var(--ink-15);padding:calc(30 * var(--w)) calc(32 * var(--w))}
+.about-colonia .about-colonia-tag{font-family:var(--mono);font-size:max(11px,calc(11 * var(--w)));letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0}
+.about-colonia h3{font-family:var(--cond);font-weight:600;font-size:calc(32 * var(--w));margin:calc(10 * var(--w)) 0 0;line-height:1.05;text-transform:uppercase}
+.about-colonia p{font-size:max(11px,calc(15.5 * var(--w)));line-height:1.7;color:var(--ink-60);margin:calc(12 * var(--w)) 0 0;max-width:calc(800 * var(--w))}
+.about-colonia-tags{display:flex;flex-wrap:wrap;gap:calc(9 * var(--w));margin-top:calc(18 * var(--w))}
+.about-colonia-tags span{border:1px solid var(--ink-35);border-radius:99px;padding:calc(7 * var(--w)) calc(13 * var(--w));font-family:var(--mono);font-size:max(11px,calc(11 * var(--w)))}
+.about-cta{margin-top:calc(58 * var(--w));max-width:calc(980 * var(--w));padding-top:calc(34 * var(--w));border-top:1px solid var(--ink-15)}
+.about-cta h3{font-family:var(--cond);font-weight:600;font-size:calc(30 * var(--w));margin:0;line-height:1.1;text-transform:uppercase}
+.about-cta p{font-size:max(11px,calc(15.5 * var(--w)));line-height:1.7;color:var(--ink-60);margin:calc(12 * var(--w)) 0 0;max-width:calc(760 * var(--w))}
+.about-actions{margin-top:calc(26 * var(--w));display:flex;gap:calc(16 * var(--w));flex-wrap:wrap}
+.about-actions .add-btn{flex:0 1 calc(320 * var(--w));min-width:calc(240 * var(--w));display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:0 calc(18 * var(--w));text-decoration:none}
+.about-actions .back-btn{flex:0 1 calc(320 * var(--w));min-width:calc(240 * var(--w))}
+
 /* ---------- PROFESSIONAL DETAIL PAGE (same layout as the activity page) ---------- */
 #profPage{position:fixed;inset:0;z-index:16;background:var(--page);overflow-y:auto;overflow-x:hidden;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 #profPage.open{opacity:1;visibility:visible}
@@ -228,9 +268,14 @@ body.ui-hidden .gui{opacity:0;visibility:hidden}
 /* ---------- SMALL SCREENS ---------- */
 @media (max-width:819px),(orientation:portrait) and (max-width:1100px),(orientation:landscape) and (max-height:500px){
   :root{--u:1px;--w:1px}
-  .nav{height:52px;padding:0 16px}
-  .logo{font-size:19px;margin-right:0}
-  .links,.search-pill,.curr-pill,.hide-small{display:none}
+  .nav{height:auto;min-height:60px;padding:8px 12px;flex-wrap:wrap;row-gap:6px;column-gap:10px;align-content:center}
+  .logo{font-size:20px;margin-right:0;white-space:nowrap;flex:0 1 auto;min-height:44px;display:flex;align-items:center}
+  .links,.search-pill,.hide-small{display:none}
+  .nav-right{margin-left:auto;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+  .curr-pill{display:flex;height:44px;min-height:44px;padding:0 14px;font-size:12px;letter-spacing:.02em;white-space:nowrap;flex:none;align-items:center;justify-content:center}
+  .curr-pill svg{width:9px;height:9px;flex:none}
+  #igBtn{display:grid;width:44px;height:44px;min-width:44px;min-height:44px;flex:none;place-items:center}
+  #igBtn svg{width:21px;height:21px;min-width:21px;min-height:21px}
   .icon-btn{width:32px;height:32px}
   .icon-btn svg{width:20px;height:20px}
   .hint{top:auto;left:auto;right:12px;bottom:calc(248px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));text-align:right;font-size:11px}
@@ -295,6 +340,35 @@ body.ui-hidden .gui{opacity:0;visibility:hidden}
   .tp-role{font-size:20px}
   .tp-detail{font-size:17px}
   .tp-wa{padding:13px 18px;font-size:15px}
+  #about{padding:90px 20px calc(60px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #about h2{font-size:34px}
+  .about-sub{font-size:19px;margin-top:10px}
+  .about-intro{font-size:16px;margin-top:20px}
+  .about-stats{grid-template-columns:1fr 1fr;gap:26px 18px;margin-top:32px;padding:24px 0}
+  .about-stat-num{font-size:36px}
+  .about-stat-note{font-size:13.5px}
+  .about-section{margin-top:46px}
+  .about-section h3{font-size:26px}
+  .about-section>p{font-size:15.5px}
+  .about-areas{grid-template-columns:1fr;gap:12px;margin-top:20px}
+  .about-area{padding:18px}
+  .about-area h4{font-size:17px}
+  .about-area p{font-size:14.5px}
+  .about-steps{grid-template-columns:1fr;gap:12px;margin-top:20px}
+  .about-step{padding:20px 18px}
+  .about-step h4{font-size:17px}
+  .about-step p{font-size:14.5px}
+  .about-why li{font-size:15.5px;padding:15px 0}
+  .about-colonia{margin-top:46px;padding:24px 20px}
+  .about-colonia h3{font-size:28px}
+  .about-colonia p{font-size:15.5px}
+  .about-colonia-tags{gap:8px}
+  .about-colonia-tags span{padding:8px 12px}
+  .about-cta{margin-top:46px;padding-top:28px}
+  .about-cta h3{font-size:26px}
+  .about-cta p{font-size:15.5px}
+  .about-actions{flex-direction:column;gap:12px;margin-top:22px}
+  .about-actions .add-btn,.about-actions .back-btn{flex:none;width:100%;min-width:0;height:52px;font-size:15px}
   #profPage{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
   .prof-img-wrap{width:100%;max-width:420px;margin:0 auto;box-shadow:0 0 0 8px var(--mat),0 2px 10px 10px rgba(58,53,80,.06)}
   .prof-actions{flex-direction:column;gap:12px;margin-top:34px;max-width:none}
@@ -311,6 +385,13 @@ body.ui-hidden .gui{opacity:0;visibility:hidden}
   .hint{top:auto;bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));right:16px;text-align:right}
   .arrows{left:16px;right:auto;top:42%;bottom:auto}
   .toggle{top:auto;bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));right:16px}
+}
+@media (max-width:400px){
+  .nav{padding:8px 10px}
+  .logo{font-size:19px}
+  .curr-pill{padding:0 12px;font-size:11.5px}
+  #list,#team,#about{padding-top:118px}
+  .page-wrap{padding-top:104px}
 }
 @media (max-width:360px){
   .headline{font-size:min(15.6vw,14.2vh)}
@@ -336,7 +417,7 @@ body.ui-hidden .gui{opacity:0;visibility:hidden}
   <div class="nav-right nav-in">
     <div class="search-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><span class="sp-txt">Buscar atividade…</span><kbd>⌘K</kbd></div>
     <a class="curr-pill" href="https://maps.app.goo.gl/saj4UpwdCBY44QTX8" target="_blank" rel="noopener noreferrer" aria-label="Abrir localização da Estação Kids em Quixadá no Google Maps">QUIXADÁ <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 3.5L5 6.5L8 3.5"/></svg></a>
-    <button class="icon-btn hide-small" aria-label="Instagram" id="igBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor"/></svg></button>
+    <button class="icon-btn" aria-label="Instagram" id="igBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor"/></svg></button>
     <button class="icon-btn hide-small" aria-label="Favoritos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6 3.5 7 5.4 5 7.8 5c1.7 0 3.3.9 4.2 2.3C12.9 5.9 14.5 5 16.2 5c2.4 0 4.3 2 4.3 4.6 0 3.7-3.5 6.9-8.5 10.9z"/></svg></button>
     <button class="icon-btn" id="bagBtn" aria-label="Minha lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1.2 12.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3L5 8z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg><span class="badge" id="bagBadge">0</span></button>
   </div>
@@ -359,7 +440,6 @@ body.ui-hidden .gui{opacity:0;visibility:hidden}
     <button id="tgProf">PROFISSIONAIS</button>
   </div>
   <div class="caption">
-    <div class="kicker"><span class="mask"><span class="rise">BEM-VINDO À ESTAÇÃO</span></span></div>
     <h1 class="headline"><span class="mask"><span class="rise">ESTAÇÃO KIDS</span></span></h1>
     <button class="enter-link" id="enterLink"><span class="mask"><span class="rise">VER TODAS AS ATIVIDADES →</span></span></button>
   </div>
@@ -502,6 +582,84 @@ body.ui-hidden .gui{opacity:0;visibility:hidden}
     <h3>Como falar com a equipe</h3>
     <p>Cada profissional atende dentro da sua área, e a equipe trabalha de forma integrada para acompanhar a criança como um todo. Se você não sabe por qual profissional começar, chame a Estação Kids no WhatsApp e conte o que você procura. A equipe indica o atendimento mais adequado para a idade e para a necessidade da sua criança.</p>
     <p>WhatsApp (88) 99305-4862. Instagram @estacaokidsquixada. A Estação Kids fica em Quixadá e é um espaço multidisciplinar para crianças e famílias.</p>
+  </div>
+</section>
+
+<section id="about" aria-hidden="true">
+  <h2>Sobre a Estação Kids</h2>
+  <p class="about-sub">Um espaço multidisciplinar em Quixadá, feito para cuidar do desenvolvimento das crianças com carinho.</p>
+  <p class="about-intro">A Estação Kids nasceu para reunir, em um só lugar, o cuidado com a saúde, com a aprendizagem e com o desenvolvimento das crianças. Aqui a família encontra uma equipe completa, é bem recebida desde o primeiro contato e acompanha de perto cada avanço da criança, com orientações claras em todas as etapas.</p>
+  <div class="about-stats">
+    <div><div class="about-stat-num">17</div><div class="about-stat-label">Profissionais</div><p class="about-stat-note">Uma equipe de saúde e educação trabalhando de forma integrada.</p></div>
+    <div><div class="about-stat-num pink">2 a 12</div><div class="about-stat-label">Anos de idade</div><p class="about-stat-note">Atendimento pensado para cada fase da infância.</p></div>
+    <div><div class="about-stat-num">11</div><div class="about-stat-label">Áreas de atendimento</div><p class="about-stat-note">Saúde e educação juntas, no mesmo espaço, em Quixadá.</p></div>
+    <div><div class="about-stat-num pink">2</div><div class="about-stat-label">Formatos de atendimento</div><p class="about-stat-note">Atendimento individual e em grupo, conforme a necessidade da criança.</p></div>
+  </div>
+
+  <div class="about-section">
+    <h3>Quem somos</h3>
+    <p>A Estação Kids é um espaço multidisciplinar em Quixadá que cuida do desenvolvimento das crianças com carinho, atenção e respeito pelo ritmo de cada uma. Em vez de a família precisar procurar cada atendimento em um endereço diferente, aqui os profissionais de saúde e de educação trabalham lado a lado, no mesmo espaço.</p>
+    <p>São 17 profissionais na equipe. Eles conversam entre si sobre cada caso, trocam informações e montam juntos o melhor caminho para a criança. Assim, quem cuida da fala, quem cuida da aprendizagem e quem cuida do corpo olham para a mesma criança, de forma completa.</p>
+    <p>Atendemos crianças de 2 a 12 anos, em atendimentos individuais e em grupo. O individual é voltado para a necessidade específica de cada criança, com um plano feito para ela. O atendimento em grupo soma a convivência com outras crianças, a troca e o aprendizado de viver e brincar junto.</p>
+  </div>
+
+  <div class="about-section">
+    <h3>O que fazemos</h3>
+    <p>Na Estação Kids a criança encontra atendimentos em 11 áreas. Cada profissional atua dentro da sua especialidade, e a equipe organiza tudo para a família saber por onde começar e quais são os próximos passos.</p>
+    <div class="about-areas">
+      <div class="about-area"><h4>Psicologia</h4><p>Cuida das emoções, do comportamento e do desenvolvimento, com escuta, acolhimento e orientação para a família.</p></div>
+      <div class="about-area"><h4>Fonoaudiologia</h4><p>Trabalha a fala, a linguagem, a voz e a comunicação da criança, etapa por etapa.</p></div>
+      <div class="about-area"><h4>Fisioterapia</h4><p>Cuida do movimento, da força, da coordenação e da reabilitação, com um plano para cada paciente.</p></div>
+      <div class="about-area"><h4>Nutrição</h4><p>Acompanha a alimentação e o crescimento, e ajuda a criança a se relacionar melhor com a comida.</p></div>
+      <div class="about-area"><h4>Psicopedagogia</h4><p>Olha para a aprendizagem, para a atenção e para o acompanhamento escolar, entendendo como cada criança aprende.</p></div>
+      <div class="about-area"><h4>Neuropediatria</h4><p>Avaliação e acompanhamento médico do desenvolvimento, do comportamento e da aprendizagem da criança.</p></div>
+      <div class="about-area"><h4>Enfermagem</h4><p>Cuidados de saúde, prevenção e orientações claras para as famílias em cada etapa do atendimento.</p></div>
+      <div class="about-area"><h4>Educação Física</h4><p>Corpo, movimento e psicomotricidade, com atividades que desenvolvem coordenação, equilíbrio e confiança.</p></div>
+      <div class="about-area"><h4>Musicoterapia</h4><p>A música e a arte como caminho para se expressar, se comunicar, se concentrar e criar vínculos.</p></div>
+      <div class="about-area"><h4>Pedagogia</h4><p>Apoio pedagógico para aprender com confiança, no ritmo de cada criança e com a família acompanhando de perto.</p></div>
+      <div class="about-area"><h4>Acompanhamento Terapêutico</h4><p>Apoio próximo na rotina, nas atividades e na convivência, com escuta e vínculo em cada etapa.</p></div>
+      <div class="about-area"><h4>Colônia de Férias</h4><p>Nas férias, a Estação Kids vira colônia, com oficinas, jogos, arte e brincadeiras guiadas pela equipe. Os detalhes estão mais abaixo, nesta página.</p></div>
+    </div>
+  </div>
+
+  <div class="about-section">
+    <h3>Como funciona</h3>
+    <p>Começar é simples. Você não precisa saber exatamente qual profissional procurar. Basta contar para a equipe o que você percebe na sua criança, que nós indicamos o caminho.</p>
+    <div class="about-steps">
+      <div class="about-step"><div class="about-step-num">1</div><h4>Você chama no WhatsApp</h4><p>Conte a idade da criança e o que você procura, seja uma dúvida sobre a fala, sobre a aprendizagem ou sobre o desenvolvimento. A equipe escuta, responde e tira as suas dúvidas.</p></div>
+      <div class="about-step"><div class="about-step-num">2</div><h4>A equipe indica o caminho</h4><p>Com base no que você contou, indicamos o profissional mais adequado e o formato de atendimento, individual ou em grupo, e agendamos o melhor horário para a família.</p></div>
+      <div class="about-step"><div class="about-step-num">3</div><h4>Avaliação e plano de cuidado</h4><p>O profissional conhece a criança, avalia o que ela precisa naquele momento e monta um plano de atendimento pensado para a idade e para a fase dela.</p></div>
+      <div class="about-step"><div class="about-step-num">4</div><h4>Acompanhamento com a família</h4><p>Os atendimentos acontecem com regularidade e a família acompanha os avanços de perto, com orientações práticas para apoiar a criança também em casa e na escola.</p></div>
+    </div>
+  </div>
+
+  <div class="about-section">
+    <h3>Por que escolher a Estação Kids</h3>
+    <ul class="about-why">
+      <li><strong>Tudo em um só lugar.</strong> São 11 áreas de saúde e educação no mesmo espaço, em Quixadá, sem a família precisar correr de um endereço para outro.</li>
+      <li><strong>Equipe completa e integrada.</strong> São 17 profissionais que conversam entre si e acompanham a criança como um todo, e não cada parte separada.</li>
+      <li><strong>Do jeito de cada criança.</strong> Atendimento individual e em grupo, pensado para crianças de 2 a 12 anos e adaptado para a necessidade e para o ritmo de cada uma.</li>
+      <li><strong>Família sempre junto.</strong> Você acompanha de perto, entende o que está sendo trabalhado e recebe orientações claras sobre os próximos passos.</li>
+      <li><strong>Cuidado com carinho.</strong> Um espaço feito para a criança se sentir segura, acolhida e com vontade de voltar a cada atendimento.</li>
+    </ul>
+  </div>
+
+  <div class="about-colonia">
+    <p class="about-colonia-tag">Também tem na Estação Kids</p>
+    <h3>Colônia de Férias</h3>
+    <p>De 14 de dezembro a 14 de janeiro, a Estação Kids realiza a sua Colônia de Férias, de segunda a sexta, nos turnos da manhã e da tarde, para crianças de 2 a 12 anos. É uma programação completa de férias, com turmas organizadas por faixa etária e uma equipe acompanhando cada atividade, para a criança brincar, aprender e fazer amigos longe das telas.</p>
+    <p>A programação reúne oficinas criativas, experiências de ciência, culinária kids, jogos e gincanas, teatro e música, além de brincadeiras e desafios em grupo. Para ver cada atividade com a explicação completa, abra a aba Atividades aqui do site.</p>
+    <div class="about-colonia-tags"><span>14 DEZ A 14 JAN</span><span>SEGUNDA A SEXTA</span><span>MANHÃ E TARDE</span><span>2 A 12 ANOS</span></div>
+  </div>
+
+  <div class="about-cta">
+    <h3>Quer conhecer a Estação Kids de perto?</h3>
+    <p>Veja quem são os 17 profissionais da equipe, com foto, nome e a explicação do que cada um faz. Ou chame a gente no WhatsApp para tirar dúvidas, saber sobre atendimentos, horários e agendamento.</p>
+    <div class="about-actions">
+      <button class="back-btn" id="aboutProfBtn" type="button">VER OS PROFISSIONAIS</button>
+      <a class="add-btn" href="https://wa.me/5588993054862?text=Ol%C3%A1%2C%20Esta%C3%A7%C3%A3o%20Kids!%20Quero%20conhecer%20o%20espa%C3%A7o%20e%20saber%20mais%20sobre%20os%20atendimentos." target="_blank" rel="noopener">CHAMAR NO WHATSAPP</a>
+    </div>
+    <p>WhatsApp (88) 99305-4862. Instagram @estacaokidsquixada. Estação Kids, espaço multidisciplinar em Quixadá.</p>
   </div>
 </section>
 
@@ -719,6 +877,7 @@ function openPrint(i, fromRect){
   $('list').classList.remove('open'); $('list').setAttribute('aria-hidden','true');
   $('team').classList.remove('open'); $('team').setAttribute('aria-hidden','true');
   $('profPage').classList.remove('open'); $('profPage').setAttribute('aria-hidden','true');
+  var aboutEl=$('about'); if(aboutEl){ aboutEl.classList.remove('open'); aboutEl.setAttribute('aria-hidden','true'); }
   var page=$('page');
   page.classList.add('open'); page.setAttribute('aria-hidden','false');
   document.body.classList.add('solid-nav','ui-hidden');
@@ -752,9 +911,22 @@ function openList(){
   $('page').classList.remove('open'); $('page').setAttribute('aria-hidden','true');
   $('team').classList.remove('open'); $('team').setAttribute('aria-hidden','true');
   $('profPage').classList.remove('open'); $('profPage').setAttribute('aria-hidden','true');
+  var aboutEl2=$('about'); if(aboutEl2){ aboutEl2.classList.remove('open'); aboutEl2.setAttribute('aria-hidden','true'); }
   $('list').classList.add('open'); $('list').setAttribute('aria-hidden','false');
   document.body.classList.add('solid-nav','ui-hidden');
   setToggle('list'); refreshCrops();
+}
+function openAbout(){
+  if(view==='about')return;
+  view='about';
+  $('page').classList.remove('open'); $('page').setAttribute('aria-hidden','true');
+  $('list').classList.remove('open'); $('list').setAttribute('aria-hidden','true');
+  $('team').classList.remove('open'); $('team').setAttribute('aria-hidden','true');
+  $('profPage').classList.remove('open'); $('profPage').setAttribute('aria-hidden','true');
+  var ab=$('about'); ab.classList.add('open'); ab.setAttribute('aria-hidden','false');
+  document.body.classList.add('solid-nav','ui-hidden');
+  setToggle('about'); refreshCrops();
+  ab.scrollTop=0;
 }
 function openTeam(){
   if(view==='team')return;
@@ -762,6 +934,7 @@ function openTeam(){
   $('page').classList.remove('open'); $('page').setAttribute('aria-hidden','true');
   $('list').classList.remove('open'); $('list').setAttribute('aria-hidden','true');
   $('profPage').classList.remove('open'); $('profPage').setAttribute('aria-hidden','true');
+  var aboutEl3=$('about'); if(aboutEl3){ aboutEl3.classList.remove('open'); aboutEl3.setAttribute('aria-hidden','true'); }
   $('team').classList.add('open'); $('team').setAttribute('aria-hidden','false');
   document.body.classList.add('solid-nav','ui-hidden');
   setToggle('team'); refreshCrops();
@@ -774,6 +947,7 @@ function closeToGallery(){
   $('list').classList.remove('open'); $('list').setAttribute('aria-hidden','true');
   $('team').classList.remove('open'); $('team').setAttribute('aria-hidden','true');
   $('profPage').classList.remove('open'); $('profPage').setAttribute('aria-hidden','true');
+  var aboutEl4=$('about'); if(aboutEl4){ aboutEl4.classList.remove('open'); aboutEl4.setAttribute('aria-hidden','true'); }
   document.body.classList.remove('solid-nav','ui-hidden');
   setToggle('gallery');
   if(window.__focusLastPrint) window.__focusLastPrint();
@@ -813,6 +987,7 @@ function openProfDetail(idx,card){
   $('page').classList.remove('open'); $('page').setAttribute('aria-hidden','true');
   $('list').classList.remove('open'); $('list').setAttribute('aria-hidden','true');
   $('team').classList.remove('open'); $('team').setAttribute('aria-hidden','true');
+  var aboutEl5=$('about'); if(aboutEl5){ aboutEl5.classList.remove('open'); aboutEl5.setAttribute('aria-hidden','true'); }
   var pp=$('profPage');
   $('ppImg').src=prof.img;
   $('ppImg').alt='Foto de '+name;
@@ -921,8 +1096,9 @@ $('checkoutBtn').addEventListener('click',function(){
   bag.forEach(function(l){ lines.push('- '+PRINTS[l.i].title+' · Faixa: '+l.size+' · '+l.qty+(l.qty===1?' criança':' crianças')); });
   window.open('https://wa.me/5588993054862?text='+encodeURIComponent(lines.join('\n')),'_blank');
 });
-$('igBtn').addEventListener('click',function(){ window.open('https://www.instagram.com/estacaokidsquixada','_blank'); });
-$('navAbout').addEventListener('click',openList);
+$('igBtn').addEventListener('click',function(){ window.open('https://www.instagram.com/estacaokidsquixada/','_blank'); });
+$('navAbout').addEventListener('click',openAbout);
+var aboutProfBtnEl=$('aboutProfBtn'); if(aboutProfBtnEl) aboutProfBtnEl.addEventListener('click',openTeam);
 $('navColonia').addEventListener('click',function(){ openPrint(0,null); });
 $('navContact').addEventListener('click',openDrawer);
 
