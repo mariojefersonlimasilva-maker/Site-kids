@@ -24,7 +24,9 @@
   --serif:"Newsreader",Georgia,serif; --mono:"DM Mono",ui-monospace,monospace; --cond:"Oswald","Arial Narrow",sans-serif;
 }
 *{box-sizing:border-box}
-html,body{height:100%;overflow:hidden;background:var(--wall)}
+html,body{background:var(--wall)}
+body{overflow-x:hidden;overflow-y:auto}
+body.ui-hidden{overflow:hidden;height:100vh}
 body{margin:0;color:var(--ink);font-family:var(--serif);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 button{background:none;border:none;color:inherit;font:inherit;cursor:pointer;padding:0}
 a{text-decoration:none;color:inherit}
@@ -39,10 +41,6 @@ body.solid-nav .nav{background:var(--page);border-bottom-color:var(--ink-15)}
 .links button{font-family:var(--serif);font-size:max(11px,calc(13.5 * var(--u)));opacity:.85;min-height:24px}
 .links button:hover{opacity:1}
 .nav-right{margin-left:auto;display:flex;align-items:center;gap:calc(14 * var(--u))}
-.search-pill{width:calc(159 * var(--u));height:max(24px,calc(27 * var(--u)));border:1px solid var(--ink-35);border-radius:99px;padding:0 calc(6 * var(--u)) 0 calc(11 * var(--u));display:flex;align-items:center;gap:calc(6 * var(--u));color:var(--ink-60);font-size:max(11px,calc(12 * var(--u)))}
-.search-pill .sp-txt{flex:1;white-space:nowrap;overflow:hidden}
-.search-pill svg{width:max(11px,calc(12 * var(--u)));height:max(11px,calc(12 * var(--u)));flex:none}
-.search-pill kbd{font-family:var(--mono);font-size:max(11px,calc(9 * var(--u)));border:1px solid var(--ink-15);border-radius:4px;color:var(--ink-35);padding:1px 4px}
 .curr-pill{height:max(24px,calc(27 * var(--u)));border:1px solid var(--ink-35);border-radius:99px;padding:0 calc(10 * var(--u));display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:max(11px,calc(10.5 * var(--u)))}
 .curr-pill svg{width:8px;height:8px}
 .icon-btn{position:relative;width:max(24px,calc(26 * var(--u)));height:max(24px,calc(26 * var(--u)));display:grid;place-items:center}
@@ -51,12 +49,12 @@ body.solid-nav .nav{background:var(--page);border-bottom-color:var(--ink-15)}
 .badge.show{display:block}
 
 /* ---------- GALLERY ---------- */
-#gallery{position:fixed;inset:0;touch-action:none;cursor:grab;background:var(--wall)}
+#gallery{position:relative;width:100%;height:100vh;height:100svh;touch-action:pan-y;cursor:grab;background:var(--wall)}
 #gallery.dragging{cursor:grabbing}
 #gallery.over-print{cursor:pointer}
 #gallery canvas{position:absolute;inset:0;transition:opacity .3s}
 #veil{position:absolute;inset:0;background:var(--wall);opacity:1;pointer-events:none;transition:opacity .9s ease-out;z-index:5}
-.gui{position:fixed;inset:0;z-index:20;pointer-events:none;transition:opacity .3s,visibility .3s}
+.gui{position:absolute;top:0;left:0;right:0;height:100vh;height:100svh;z-index:20;pointer-events:none;transition:opacity .3s,visibility .3s}
 .gui>*{pointer-events:auto}
 body.ui-hidden .gui{opacity:0;visibility:hidden}
 .arrows{position:absolute;left:calc(18 * var(--u));top:calc(238 * var(--u));display:flex;flex-direction:column;gap:calc(10 * var(--u))}
@@ -225,6 +223,14 @@ body.ui-hidden .gui{opacity:0;visibility:hidden}
 .about-actions .add-btn{flex:0 1 calc(320 * var(--w));min-width:calc(240 * var(--w));display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:0 calc(18 * var(--w));text-decoration:none}
 .about-actions .back-btn{flex:0 1 calc(320 * var(--w));min-width:calc(240 * var(--w))}
 
+/* ---------- HOME ABOUT / SOBRE NA HOME (below the gallery) ---------- */
+#homeAbout{position:relative;z-index:13;background:var(--page);padding:calc(72 * var(--w)) calc(48 * var(--w)) calc(84 * var(--w))}
+#homeAbout h2{font-family:var(--cond);font-weight:600;font-size:calc(46 * var(--w));margin:0;line-height:1;text-transform:uppercase}
+@media (max-width:819px),(orientation:portrait) and (max-width:1100px),(orientation:landscape) and (max-height:500px){
+  #homeAbout{padding:54px 20px calc(60px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #homeAbout h2{font-size:34px}
+}
+
 /* ---------- PROFESSIONAL DETAIL PAGE (same layout as the activity page) ---------- */
 #profPage{position:fixed;inset:0;z-index:16;background:var(--page);overflow-y:auto;overflow-x:hidden;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 #profPage.open{opacity:1;visibility:visible}
@@ -270,7 +276,7 @@ body.ui-hidden .gui{opacity:0;visibility:hidden}
   :root{--u:1px;--w:1px}
   .nav{height:auto;min-height:60px;padding:8px 12px;flex-wrap:wrap;row-gap:6px;column-gap:10px;align-content:center}
   .logo{font-size:20px;margin-right:0;white-space:nowrap;flex:0 1 auto;min-height:44px;display:flex;align-items:center}
-  .links,.search-pill,.hide-small{display:none}
+  .links,.hide-small{display:none}
   .nav-right{margin-left:auto;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
   .curr-pill{display:flex;height:44px;min-height:44px;padding:0 14px;font-size:12px;letter-spacing:.02em;white-space:nowrap;flex:none;align-items:center;justify-content:center}
   .curr-pill svg{width:9px;height:9px;flex:none}
@@ -412,12 +418,10 @@ body.ui-hidden .gui{opacity:0;visibility:hidden}
     <button id="navIndex">Início</button>
     <button id="navShop">Atividades</button>
     <button id="navProf">Profissionais</button>
-    <button id="navAbout">Sobre</button>
     <button id="navColonia">Colônia</button>
     <button id="navContact">Contato</button>
   </nav>
   <div class="nav-right nav-in">
-    <div class="search-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><span class="sp-txt">Buscar atividade…</span><kbd>⌘K</kbd></div>
     <a class="curr-pill" href="https://maps.app.goo.gl/saj4UpwdCBY44QTX8" target="_blank" rel="noopener noreferrer" aria-label="Abrir localização da Estação Kids em Quixadá no Google Maps">QUIXADÁ <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 3.5L5 6.5L8 3.5"/></svg></a>
     <button class="icon-btn" aria-label="Instagram" id="igBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor"/></svg></button>
     <button class="icon-btn hide-small" aria-label="Favoritos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6 3.5 7 5.4 5 7.8 5c1.7 0 3.3.9 4.2 2.3C12.9 5.9 14.5 5 16.2 5c2.4 0 4.3 2 4.3 4.6 0 3.7-3.5 6.9-8.5 10.9z"/></svg></button>
@@ -449,6 +453,71 @@ body.ui-hidden .gui{opacity:0;visibility:hidden}
 
 <div class="pill" id="pill">VER ATIVIDADE</div>
 <div class="flyer" id="flyer"></div>
+
+<section id="homeAbout">
+  <h2>Sobre a Nossa Clínica</h2>
+  <p class="about-sub">Um espaço multidisciplinar em Quixadá, feito para cuidar do desenvolvimento das crianças com carinho.</p>
+  <p class="about-intro">A Estação Kids nasceu para reunir, em um só lugar, o cuidado com a saúde, com a aprendizagem e com o desenvolvimento das crianças. Aqui a família encontra uma equipe completa, é bem recebida desde o primeiro contato e acompanha de perto cada avanço da criança, com orientações claras em todas as etapas.</p>
+  <div class="about-stats">
+    <div><div class="about-stat-num">17</div><div class="about-stat-label">Profissionais</div><p class="about-stat-note">Uma equipe de saúde e educação trabalhando de forma integrada.</p></div>
+    <div><div class="about-stat-num pink">2 a 12</div><div class="about-stat-label">Anos de idade</div><p class="about-stat-note">Atendimento pensado para cada fase da infância.</p></div>
+    <div><div class="about-stat-num">11</div><div class="about-stat-label">Áreas de atendimento</div><p class="about-stat-note">Saúde e educação juntas, no mesmo espaço, em Quixadá.</p></div>
+    <div><div class="about-stat-num pink">2</div><div class="about-stat-label">Formatos de atendimento</div><p class="about-stat-note">Atendimento individual e em grupo, conforme a necessidade da criança.</p></div>
+  </div>
+
+  <div class="about-section">
+    <h3>Quem somos</h3>
+    <p>A Estação Kids é um espaço multidisciplinar em Quixadá que cuida do desenvolvimento das crianças com carinho, atenção e respeito pelo ritmo de cada uma. Em vez de a família precisar procurar cada atendimento em um endereço diferente, aqui os profissionais de saúde e de educação trabalham lado a lado, no mesmo espaço.</p>
+    <p>São 17 profissionais na equipe. Eles conversam entre si sobre cada caso, trocam informações e montam juntos o melhor caminho para a criança. Assim, quem cuida da fala, quem cuida da aprendizagem e quem cuida do corpo olham para a mesma criança, de forma completa.</p>
+    <p>Atendemos crianças de 2 a 12 anos, em atendimentos individuais e em grupo. O individual é voltado para a necessidade específica de cada criança, com um plano feito para ela. O atendimento em grupo soma a convivência com outras crianças, a troca e o aprendizado de viver e brincar junto.</p>
+  </div>
+
+  <div class="about-section">
+    <h3>O que fazemos</h3>
+    <p>Na Estação Kids a criança encontra atendimentos em 11 áreas. Cada profissional atua dentro da sua especialidade, e a equipe organiza tudo para a família saber por onde começar e quais são os próximos passos.</p>
+    <div class="about-areas">
+      <div class="about-area"><h4>Psicologia</h4><p>Cuida das emoções, do comportamento e do desenvolvimento, com escuta, acolhimento e orientação para a família.</p></div>
+      <div class="about-area"><h4>Fonoaudiologia</h4><p>Trabalha a fala, a linguagem, a voz e a comunicação da criança, etapa por etapa.</p></div>
+      <div class="about-area"><h4>Fisioterapia</h4><p>Cuida do movimento, da força, da coordenação e da reabilitação, com um plano para cada paciente.</p></div>
+      <div class="about-area"><h4>Nutrição</h4><p>Acompanha a alimentação e o crescimento, e ajuda a criança a se relacionar melhor com a comida.</p></div>
+      <div class="about-area"><h4>Psicopedagogia</h4><p>Olha para a aprendizagem, para a atenção e para o acompanhamento escolar, entendendo como cada criança aprende.</p></div>
+      <div class="about-area"><h4>Neuropediatria</h4><p>Avaliação e acompanhamento médico do desenvolvimento, do comportamento e da aprendizagem da criança.</p></div>
+      <div class="about-area"><h4>Enfermagem</h4><p>Cuidados de saúde, prevenção e orientações claras para as famílias em cada etapa do atendimento.</p></div>
+      <div class="about-area"><h4>Educação Física</h4><p>Corpo, movimento e psicomotricidade, com atividades que desenvolvem coordenação, equilíbrio e confiança.</p></div>
+      <div class="about-area"><h4>Musicoterapia</h4><p>A música e a arte como caminho para se expressar, se comunicar, se concentrar e criar vínculos.</p></div>
+      <div class="about-area"><h4>Pedagogia</h4><p>Apoio pedagógico para aprender com confiança, no ritmo de cada criança e com a família acompanhando de perto.</p></div>
+      <div class="about-area"><h4>Acompanhamento Terapêutico</h4><p>Apoio próximo na rotina, nas atividades e na convivência, com escuta e vínculo em cada etapa.</p></div>
+      <div class="about-area"><h4>Colônia de Férias</h4><p>Nas férias, a Estação Kids vira colônia, com oficinas, jogos, arte e brincadeiras guiadas pela equipe. Os detalhes estão mais abaixo, nesta página.</p></div>
+    </div>
+  </div>
+
+  <div class="about-section">
+    <h3>Por que escolher a Estação Kids</h3>
+    <ul class="about-why">
+      <li><strong>Equipe completa e integrada.</strong> São 17 profissionais que conversam entre si e acompanham a criança como um todo, e não cada parte separada.</li>
+      <li><strong>Do jeito de cada criança.</strong> Atendimento individual e em grupo, pensado para crianças de 2 a 12 anos e adaptado para a necessidade e para o ritmo de cada uma.</li>
+      <li><strong>Cuidado com carinho.</strong> Um espaço feito para a criança se sentir segura, acolhida e com vontade de voltar a cada atendimento.</li>
+    </ul>
+  </div>
+
+  <div class="about-colonia">
+    <p class="about-colonia-tag">Também tem na Estação Kids</p>
+    <h3>Colônia de Férias</h3>
+    <p>De 14 de dezembro a 14 de janeiro, a Estação Kids realiza a sua Colônia de Férias, de segunda a sexta, nos turnos da manhã e da tarde, para crianças de 2 a 12 anos. É uma programação completa de férias, com turmas organizadas por faixa etária e uma equipe acompanhando cada atividade, para a criança brincar, aprender e fazer amigos longe das telas.</p>
+    <p>A programação reúne oficinas criativas, experiências de ciência, culinária kids, jogos e gincanas, teatro e música, além de brincadeiras e desafios em grupo. Para ver cada atividade com a explicação completa, abra a aba Atividades aqui do site.</p>
+    <div class="about-colonia-tags"><span>14 DEZ A 14 JAN</span><span>SEGUNDA A SEXTA</span><span>MANHÃ E TARDE</span><span>2 A 12 ANOS</span></div>
+  </div>
+
+  <div class="about-cta">
+    <h3>Quer conhecer a Estação Kids de perto?</h3>
+    <p>Veja quem são os 17 profissionais da equipe, com foto, nome e a explicação do que cada um faz. Ou chame a gente no WhatsApp para tirar dúvidas, saber sobre atendimentos, horários e agendamento.</p>
+    <div class="about-actions">
+      <button class="back-btn" id="homeAboutProfBtn" type="button">VER OS PROFISSIONAIS</button>
+      <a class="add-btn" href="https://wa.me/5588993054862?text=Ol%C3%A1%2C%20Esta%C3%A7%C3%A3o%20Kids!%20Quero%20conhecer%20o%20espa%C3%A7o%20e%20saber%20mais%20sobre%20os%20atendimentos." target="_blank" rel="noopener">CHAMAR NO WHATSAPP</a>
+    </div>
+    <p>WhatsApp (88) 99305-4862. Instagram @estacaokidsquixada. Estação Kids, espaço multidisciplinar em Quixadá.</p>
+  </div>
+</section>
 
 <section id="page" aria-hidden="true">
   <div class="page-wrap">
@@ -588,7 +657,7 @@ body.ui-hidden .gui{opacity:0;visibility:hidden}
 </section>
 
 <section id="about" aria-hidden="true">
-  <h2>Sobre a Estação Kids</h2>
+  <h2>Sobre a Nossa Clínica</h2>
   <p class="about-sub">Um espaço multidisciplinar em Quixadá, feito para cuidar do desenvolvimento das crianças com carinho.</p>
   <p class="about-intro">A Estação Kids nasceu para reunir, em um só lugar, o cuidado com a saúde, com a aprendizagem e com o desenvolvimento das crianças. Aqui a família encontra uma equipe completa, é bem recebida desde o primeiro contato e acompanha de perto cada avanço da criança, com orientações claras em todas as etapas.</p>
   <div class="about-stats">
@@ -625,23 +694,10 @@ body.ui-hidden .gui{opacity:0;visibility:hidden}
   </div>
 
   <div class="about-section">
-    <h3>Como funciona</h3>
-    <p>Começar é simples. Você não precisa saber exatamente qual profissional procurar. Basta contar para a equipe o que você percebe na sua criança, que nós indicamos o caminho.</p>
-    <div class="about-steps">
-      <div class="about-step"><div class="about-step-num">1</div><h4>Você chama no WhatsApp</h4><p>Conte a idade da criança e o que você procura, seja uma dúvida sobre a fala, sobre a aprendizagem ou sobre o desenvolvimento. A equipe escuta, responde e tira as suas dúvidas.</p></div>
-      <div class="about-step"><div class="about-step-num">2</div><h4>A equipe indica o caminho</h4><p>Com base no que você contou, indicamos o profissional mais adequado e o formato de atendimento, individual ou em grupo, e agendamos o melhor horário para a família.</p></div>
-      <div class="about-step"><div class="about-step-num">3</div><h4>Avaliação e plano de cuidado</h4><p>O profissional conhece a criança, avalia o que ela precisa naquele momento e monta um plano de atendimento pensado para a idade e para a fase dela.</p></div>
-      <div class="about-step"><div class="about-step-num">4</div><h4>Acompanhamento com a família</h4><p>Os atendimentos acontecem com regularidade e a família acompanha os avanços de perto, com orientações práticas para apoiar a criança também em casa e na escola.</p></div>
-    </div>
-  </div>
-
-  <div class="about-section">
     <h3>Por que escolher a Estação Kids</h3>
     <ul class="about-why">
-      <li><strong>Tudo em um só lugar.</strong> São 11 áreas de saúde e educação no mesmo espaço, em Quixadá, sem a família precisar correr de um endereço para outro.</li>
       <li><strong>Equipe completa e integrada.</strong> São 17 profissionais que conversam entre si e acompanham a criança como um todo, e não cada parte separada.</li>
       <li><strong>Do jeito de cada criança.</strong> Atendimento individual e em grupo, pensado para crianças de 2 a 12 anos e adaptado para a necessidade e para o ritmo de cada uma.</li>
-      <li><strong>Família sempre junto.</strong> Você acompanha de perto, entende o que está sendo trabalhado e recebe orientações claras sobre os próximos passos.</li>
       <li><strong>Cuidado com carinho.</strong> Um espaço feito para a criança se sentir segura, acolhida e com vontade de voltar a cada atendimento.</li>
     </ul>
   </div>
@@ -952,6 +1008,7 @@ function closeToGallery(){
   var aboutEl4=$('about'); if(aboutEl4){ aboutEl4.classList.remove('open'); aboutEl4.setAttribute('aria-hidden','true'); }
   document.body.classList.remove('solid-nav','ui-hidden');
   setToggle('gallery');
+  window.scrollTo(0,0);
   if(window.__focusLastPrint) window.__focusLastPrint();
 }
 $('tgList').addEventListener('click',openList);
@@ -1099,8 +1156,13 @@ $('checkoutBtn').addEventListener('click',function(){
   window.open('https://wa.me/5588993054862?text='+encodeURIComponent(lines.join('\n')),'_blank');
 });
 $('igBtn').addEventListener('click',function(){ window.open('https://www.instagram.com/estacaokidsquixada/','_blank'); });
-$('navAbout').addEventListener('click',openAbout);
+var navAboutEl=$('navAbout'); if(navAboutEl) navAboutEl.addEventListener('click',openAbout);
 var aboutProfBtnEl=$('aboutProfBtn'); if(aboutProfBtnEl) aboutProfBtnEl.addEventListener('click',openTeam);
+var homeAboutProfBtnEl=$('homeAboutProfBtn'); if(homeAboutProfBtnEl) homeAboutProfBtnEl.addEventListener('click',openTeam);
+window.addEventListener('scroll',function(){
+  if(view!=='gallery')return;
+  document.body.classList.toggle('solid-nav',window.scrollY>window.innerHeight*0.72);
+},{passive:true});
 $('navColonia').addEventListener('click',function(){ openPrint(0,null); });
 $('navContact').addEventListener('click',openDrawer);
 
@@ -1419,12 +1481,8 @@ gallery.addEventListener('pointerup',endPointer);
 gallery.addEventListener('pointercancel',()=>{dragging=false;gallery.classList.remove('dragging');});
 window.addEventListener('wheel',e=>{
   if(view!=='gallery')return;
-  e.preventDefault();
   if(focused){ stepBack(); return; }
-  intro.active=false;
-  let d=e.deltaY; if(e.deltaMode===1)d*=33;
-  targetTh+=-d*0.0016;
-},{passive:false});
+},{passive:true});
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){
     if(document.getElementById('drawer').classList.contains('open')){ closeDrawer(); return; }
